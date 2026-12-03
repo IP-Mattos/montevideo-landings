@@ -385,6 +385,12 @@ a.is-wa>svg:first-child,a.is-wa>span:first-child>svg:first-child{vertical-align:
 body>*{overflow-x:clip}
 body,body *{overflow-wrap:normal!important;word-break:normal!important;hyphens:manual!important}
 html.wf-measure body,html.wf-measure body *{overflow-wrap:anywhere!important}
+a:has(>img.brand-logo){display:inline-flex;align-items:center;gap:10px;min-width:0}
+a:has(>img.brand-logo),a:has(>img.brand-logo)>*{white-space:normal;text-overflow:clip;text-wrap:balance}
+a:has(>img.brand-logo)::before{content:none!important}
+a:has(>img.brand-logo)>[aria-hidden="true"],a:has(>img.brand-logo)>.mark,a:has(>img.brand-logo)>.badge{display:none!important}
+a:has(>img.brand-logo)>.brand-name,a:has(>img.brand-logo)>.name{display:block!important;min-width:0;text-wrap:balance}
+img.brand-logo{width:40px;height:40px;object-fit:cover;border-radius:50%;flex:none;display:block}
 </style>
 <style data-guard="narrow">
 @media (max-width: 359px) {
@@ -407,7 +413,7 @@ html.wf-measure body,html.wf-measure body *{overflow-wrap:anywhere!important}
 <header class="top">
 <div class="wrap">
 <nav class="nav" aria-label="Principal">
-<a class="logo" href="#inicio" aria-label="Centro CID, inicio"><span class="mono" aria-hidden="true">CID</span><span class="logo-name">Centro CID</span></a>
+<a class="logo" href="#inicio" aria-label="Centro CID, inicio"><img class="brand-logo" src="img/op-75f055b41de44e079d5f6e751638d4e7.jpg" alt="Logo de Centro Interdisciplinario Deportivo (CID)"><span class="mono" aria-hidden="true">CID</span><span class="logo-name">Centro CID</span></a>
 <div class="links">
 <a href="#servicios">Servicios</a>
 <a href="#primera-visita">Turnos</a>

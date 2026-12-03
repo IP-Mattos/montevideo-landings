@@ -362,6 +362,12 @@ a.is-wa>svg:first-child,a.is-wa>span:first-child>svg:first-child{vertical-align:
 body>*{overflow-x:clip}
 body,body *{overflow-wrap:normal!important;word-break:normal!important;hyphens:manual!important}
 html.wf-measure body,html.wf-measure body *{overflow-wrap:anywhere!important}
+a:has(>img.brand-logo){display:inline-flex;align-items:center;gap:10px;min-width:0}
+a:has(>img.brand-logo),a:has(>img.brand-logo)>*{white-space:normal;text-overflow:clip;text-wrap:balance}
+a:has(>img.brand-logo)::before{content:none!important}
+a:has(>img.brand-logo)>[aria-hidden="true"],a:has(>img.brand-logo)>.mark,a:has(>img.brand-logo)>.badge{display:none!important}
+a:has(>img.brand-logo)>.brand-name,a:has(>img.brand-logo)>.name{display:block!important;min-width:0;text-wrap:balance}
+img.brand-logo{width:40px;height:40px;object-fit:cover;border-radius:50%;flex:none;display:block}
 </style>
 <style data-guard="narrow">
 @media (max-width: 359px) {
@@ -383,7 +389,7 @@ html.wf-measure body,html.wf-measure body *{overflow-wrap:anywhere!important}
 <header class="top">
 <div class="wrap">
 <nav class="nav" aria-label="Principal">
-<a class="logo" href="#inicio" aria-label="Fuerza y Forma, inicio"><span class="mono" aria-hidden="true">FF</span><span class="logo-name">Fuerza y Forma</span></a>
+<a class="logo" href="#inicio" aria-label="Fuerza y Forma, inicio"><img class="brand-logo" src="img/op-4e977fe21b264f618b1ba0bc84baafff.jpg" alt="Logo de Fuerza y Forma"><span class="mono" aria-hidden="true">FF</span><span class="logo-name">Fuerza y Forma</span></a>
 <div class="links">
 <a href="#trabajo">Clases</a>
 <a href="#pasos">Cómo empezar</a>
@@ -407,7 +413,7 @@ html.wf-measure body,html.wf-measure body *{overflow-wrap:anywhere!important}
 </div>
 </div>
 </div>
-<div class="wrap"><div class="hc-strip n3"><div class="hc-ph"><img src="img/op-7a019568fb4e49f7892a4f69dc5818bb.jpg" alt="Foto de Fuerza y Forma" fetchpriority="high"></div><div class="hc-ph"><img src="img/op-a848a84c4286445ca82cc2df90afdb4a.jpg" alt="Foto de Fuerza y Forma" loading="lazy"></div><div class="hc-ph"><img src="img/op-183ed96fb603481e847d0da5792f4d53.jpg" alt="Foto de Fuerza y Forma" loading="lazy"></div></div></div>
+<div class="wrap"><div class="hc-strip n3"><div class="hc-ph"><img src="img/op-7a019568fb4e49f7892a4f69dc5818bb.jpg" alt="Foto de Fuerza y Forma" fetchpriority="high"></div><div class="hc-ph"><img src="img/op-5e4203cc08224dc5af4db250d9da0180.jpg" alt="Foto de Fuerza y Forma" loading="lazy"></div><div class="hc-ph"><img src="img/op-7aa74d2172044271b88484eb9103a0dc.jpg" alt="Foto de Fuerza y Forma" loading="lazy"></div></div></div>
 </section>
 
 <section class="block sv-a" id="trabajo">
@@ -446,7 +452,7 @@ html.wf-measure body,html.wf-measure body *{overflow-wrap:anywhere!important}
 </section>
 
 <section class="vs-b" id="visitanos">
-<img src="img/op-6f4af480a9ae4a4e848ad3a2dc07b2aa.jpg" alt="Fuerza y Forma" loading="lazy">
+<img src="img/op-a848a84c4286445ca82cc2df90afdb4a.jpg" alt="Fuerza y Forma" loading="lazy">
 <div class="wrap vs-b-in">
 <div class="vs-b-panel reveal">
 <p class="kicker">Visítenos</p>

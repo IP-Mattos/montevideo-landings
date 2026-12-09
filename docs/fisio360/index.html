@@ -100,8 +100,9 @@ section[id]{scroll-margin-top:96px}
 .srow p{color:var(--v-muted)}
 .go{display:grid;place-items:center;width:48px;height:48px;color:var(--v-brand-text);box-shadow:inset 0 0 0 1px var(--v-line);transition:background-color .6s var(--ease),color .6s var(--ease)}
 .go:hover{background:var(--v-brand);color:var(--v-on-brand)}
-.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:48px}
-.strip figure{aspect-ratio:4/3;overflow:hidden}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,340px));gap:12px;margin-top:48px}
+.strip figure{aspect-ratio:4/5;overflow:hidden}
+.strip img{object-position:50% 25%}
 
 /* the first visit on the dark band */
 .band{background:var(--v-brand-dark);color:var(--v-on-dark)}
@@ -237,6 +238,12 @@ a.is-wa>svg:first-child,a.is-wa>span:first-child>svg:first-child{vertical-align:
 body>*{overflow-x:clip}
 body,body *{overflow-wrap:normal!important;word-break:normal!important;hyphens:manual!important}
 html.wf-measure body,html.wf-measure body *{overflow-wrap:anywhere!important}
+a:has(>img.brand-logo){display:inline-flex;align-items:center;gap:10px;min-width:0}
+a:has(>img.brand-logo),a:has(>img.brand-logo)>*{white-space:normal;text-overflow:clip;text-wrap:balance}
+a:has(>img.brand-logo)::before{content:none!important}
+a:has(>img.brand-logo)>[aria-hidden="true"],a:has(>img.brand-logo)>.mark,a:has(>img.brand-logo)>.badge{display:none!important}
+a:has(>img.brand-logo)>.brand-name,a:has(>img.brand-logo)>.name{display:block!important;min-width:0;text-wrap:balance}
+img.brand-logo{width:40px;height:40px;object-fit:cover;border-radius:50%;flex:none;display:block}
 </style>
 <style data-guard="narrow">
 @media (max-width: 359px) {
@@ -257,7 +264,7 @@ html.wf-measure body,html.wf-measure body *{overflow-wrap:anywhere!important}
 
 <a class="skip" href="#inicio">Ir al contenido</a>
 <header class="top">
-<a class="logo" href="#inicio" aria-label="Fisio360, inicio"><span class="logo-name">Fisio360</span></a>
+<a class="logo" href="#inicio" aria-label="Fisio360, inicio"><img class="brand-logo" src="img/op-eaf6b14b2b09465aab4e0277d69e81ef.jpg" alt="Logo de Fisio360"><span class="logo-name">Fisio360</span></a>
 <nav class="menu" aria-label="Secciones"><a href="#servicios">Servicios</a><a href="#pasos">Primera consulta</a><a href="#opiniones">Opiniones</a><a href="#preguntas">Preguntas</a><a href="#visita">Dónde</a></nav>
 <a class="btn sm" href="https://wa.me/59898850492?text=Hola%2C%20quer%C3%ADa%20pedir%20un%20turno."><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg><span>Pedir turno</span></a>
 <button class="burger" type="button" aria-label="Menú" aria-expanded="false"><i></i><i></i></button>
@@ -321,7 +328,7 @@ html.wf-measure body,html.wf-measure body *{overflow-wrap:anywhere!important}
 <a class="go wa-card" href="https://wa.me/59898850492?text=Hola%2C%20quer%C3%ADa%20consultar%20por%20agentes%20f%C3%ADsicos." aria-label="Consultar por Agentes físicos"><span class="wa-badge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></span><svg viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><path d="M64 192L192 64M88 64h104v104" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </li>
 </ul>
-
+<div class="strip rv"><figure><img src="img/op-df1ff59212e14a81aa22954a423aa853.jpg" alt="Foto de Fisio360" loading="lazy"></figure><figure><img src="img/op-11ce03e7f86747c9a4e1de041753f789.jpg" alt="Foto de Fisio360" loading="lazy"></figure></div>
 </section>
 
 <section class="band v-a" id="pasos" aria-labelledby="pasos-t">

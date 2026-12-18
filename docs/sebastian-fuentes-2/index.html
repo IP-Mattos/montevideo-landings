@@ -184,6 +184,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .pr h4{margin:0;font-weight:600;font-size:21px;line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
 .price{margin-top:6px;font-size:27px;font-weight:600;line-height:1.2;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .meta{margin-top:2px;color:var(--v-ink)}
+.low,.opts{display:none}
 .ph{display:grid;place-items:center;flex:1;min-height:190px;padding:14px 0}
 .ph img{width:100%;height:clamp(190px,13vw,250px);object-fit:contain;mix-blend-mode:multiply;border-radius:14px;transition:scale .7s var(--ease)}
 .pr:hover .ph img{scale:1.07}
@@ -411,129 +412,171 @@ body:has(.bar:not([hidden])) .end{padding-bottom:104px}
 .who .face,.who.v-b .face,.who.v-c .face{order:0;height:min(120vw,560px)}
 .shot-on .ask{grid-row:auto}.shot-on dl{grid-column:auto}
 }
-/* phones: measured on the owner's own, 385px wide with 640px in view. The header scrolls away and one slim bar stays in the
-   shop; products go down in a list, about four to a screen, with the price and its button on one line */
+/* phones: the proportions of the shops people already buy in from one (two columns, the photo as wide as the card, small
+   type, one small button over the photo). Sizes are chosen in a panel that comes up from below. Measured on a screen 385px
+   wide with 640px in view */
 @media (max-width:700px){
-:root{--r:22px;--wide:0px;--gut:18px}
-html{scroll-padding-top:16px}
-body{font-size:16.5px}
-h2,.v-a h2,.v-c h2,.v-b h2,.flow h3{font-size:clamp(28px,8vw,42px);line-height:1.12}
-.top{position:relative;top:auto;min-height:0;margin:0;padding:12px 18px;gap:8px;border-radius:0;background:var(--v-bg);color:var(--v-ink);box-shadow:none}
-.logo{font-size:17px}
-.top img.brand-logo{width:40px;height:40px;border-radius:12px}
+:root{--r:14px;--wide:0px;--gut:14px}
+html{scroll-padding-top:12px}
+body{font-size:15px}
+h2,.v-a h2,.v-c h2,.v-b h2,.flow h3{font-size:clamp(23px,6.4vw,34px);font-weight:600;line-height:1.15;max-width:none;text-wrap:balance}
+.top{position:relative;top:auto;min-height:0;margin:0;padding:10px 14px;gap:4px;border-radius:0;background:var(--v-bg);color:var(--v-ink);box-shadow:none}
+.logo{font-size:16px}
+.top img.brand-logo{width:34px;height:34px;border-radius:10px}
 .tel{flex:none}.tel span{display:none}
-.tel svg{width:20px;height:20px;padding:12px;background:var(--v-surface)}
-.top:has(.tel) .go{width:44px;height:44px;min-height:0;padding:0;justify-content:center}
-.top.sells .go svg{display:block}.top.sells .go span{display:none}
-.top.sells .go b{position:absolute;top:-6px;right:-6px;background:var(--v-night);color:var(--v-on-night)}
+.tel svg{width:20px;height:20px;padding:12px;background:none}
+.top:has(.tel) .go{width:44px;height:44px;min-height:0;padding:0;justify-content:center;background:none;color:inherit}
+.top.sells .go svg{display:block;width:22px;height:22px}.top.sells .go span{display:none}
+.top.sells .go b{position:absolute;top:1px;right:0;min-width:18px;height:18px;padding:0 4px;font-size:11px;line-height:18px;background:var(--v-brand);color:var(--v-on-brand)}
 .hero{padding:0}
-.say,.panel:not(:has(.dial)) .say{padding:34px 18px 40px;gap:18px;border-radius:26px 26px 0 0}
-.panel:has(.dial) .say{padding-bottom:196px}
-.hero h1,.hero.v-b h1{font-size:clamp(34px,10.2vw,52px)}
-.sub,.v-b .sub{font-size:17px;line-height:1.55}
-.claims,.v-b .claims{gap:10px 20px;font-size:16px}
-.panel .btn{align-self:stretch;min-height:54px;padding:6px 14px 6px 10px;font-size:16.5px}
-.job{border-radius:0 0 26px 26px}
-.quick{margin:-72px 14px 0;padding:20px 18px 10px}
-.find label{margin-bottom:12px;font-size:20px}
-.box input{height:50px;font-size:16.5px}
-.box button{width:42px;height:42px}
-.quick li button{min-height:52px;font-size:16px}
-.quick li small{font-size:15px}
+.say,.panel:not(:has(.dial)) .say{padding:26px 14px 28px;gap:14px;border-radius:18px 18px 0 0}
+.panel:has(.dial) .say{padding-bottom:142px}
+.hero h1,.hero.v-b h1{font-size:clamp(30px,8.8vw,46px);line-height:1.1}
+.sub,.v-b .sub{max-width:none;font-size:15px;line-height:1.5}
+.claims,.v-b .claims{max-width:none;gap:6px 16px;font-size:14px}
+.panel .btn{align-self:stretch;min-height:48px;padding:4px 12px 4px 8px;font-size:15.5px}
+.job{border-radius:0 0 18px 18px}
+.dial{width:224px;margin:-124px auto -100px}
+.modes{top:calc(100% + 12px);padding:4px}.modes button{min-width:74px;min-height:38px;font-size:14px}
+.mode{font-size:14px}
+.quick{margin:-60px 14px 0;padding:16px 14px 6px;border-radius:14px}
+.find label{margin-bottom:10px;font-size:17px}
+.box input{height:42px;padding-left:16px;font-size:16px}
+.box button{width:36px;height:36px;margin:3px}
+.quick li button{min-height:44px;font-size:14.5px}
+.quick li small{font-size:13px}
+.hits button{font-size:14.5px}
 .v-b .panel{padding:0}
-.v-b .say,.v-b .panel:not(:has(.dial)) .say{padding:18px 18px 34px}
-.v-b .job{margin:0 14px;border-radius:26px}
-.v-b .quick{margin:-72px 26px 0}
-.float{margin:0 28px -26px}
-.modes button{min-height:46px}
-.shop{padding:64px 0 60px}
-.shop .shop-head h2{font-size:clamp(32px,9.2vw,48px)}
-.count{margin-top:8px;font-size:17px}
-.shop-head{margin-bottom:14px}
-.rail{top:0;gap:8px;padding:8px 18px}
-.seek{flex:0 0 46px;gap:0;height:46px;padding:0 13px;box-shadow:0 0 0 1px var(--hair);transition:flex .4s var(--ease)}
-.seek input{padding:0}
-.seek:not(:focus-within):has(input:placeholder-shown) input{flex:0 0 0;width:0}
-.seek:focus-within,.seek:has(input:not(:placeholder-shown)){flex:1 0 220px;gap:10px;padding:0 16px}
-.seek:focus-within~.cats,.seek:has(input:not(:placeholder-shown))~.cats{flex:0 0 0;margin:0 0 0 -8px}
-.cats{gap:4px;margin-right:-18px}
-.cat{min-height:46px;gap:8px;padding:5px 16px 5px 6px;font-size:15.5px}
-.cat .pic{width:36px;height:36px;padding:4px}
-.shelves{gap:36px 0;padding-top:18px}
-.shelf,.seeking .shelf{grid-column:span 12;scroll-margin-top:74px}
-.shelf-head{min-height:0;margin-bottom:12px}
-.shelf h3,.shop.v-a .shelf h3{font-size:22px}
-.shop .shelf ul{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;overflow:visible}
+.v-b .say,.v-b .panel:not(:has(.dial)) .say{padding:14px 14px 24px}
+.v-b .job{margin:0 14px;border-radius:14px}
+.v-b .quick{margin:-60px 24px 0}
+.float{margin:0 26px -22px;padding:5px 14px 5px 5px;gap:8px;font-size:14px}.float svg{padding:6px}
+.shop{padding:44px 0 44px}
+.shop .shop-head h2{font-size:clamp(25px,7vw,38px)}
+.count{margin-top:4px;font-size:15px}
+.shop-head{margin-bottom:10px}
+/* the bar: a search as wide as the screen and the categories as plain words, the one in view underlined */
+.rail{top:0;flex-wrap:wrap;gap:0;padding:8px 14px 0;box-shadow:0 1px 0 var(--hair)}
+.seek,.shop.v-b .seek{flex:1 0 100%;gap:10px;height:40px;padding:0 14px;box-shadow:0 0 0 1px var(--hair)}
+.seek input{font-size:16px}.seek svg{width:18px;height:18px}
+.cats{flex:1 0 100%;gap:20px;margin:0 -14px;padding:0 14px;max-width:none;mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+.cat,.cat:hover,.cat.on{min-height:44px;padding:0;border-radius:0;background:none;color:var(--v-ink);font-size:14.5px;font-weight:400}
+.cat .pic{display:none}
+.cat.on{font-weight:600;box-shadow:inset 0 -3px 0 var(--v-brand)}
+.shelves{gap:26px 0;padding-top:18px}
+.shelf,.seeking .shelf{grid-column:span 12;scroll-margin-top:106px}
+.shelf-head{min-height:0;margin-bottom:10px}
+.shelf h3,.shop.v-a .shelf h3{font-size:17px;letter-spacing:-.01em}
 .arrows{display:none}
-/* a product: photo, name, then price and button on one line; sizes, when there are any, sit between them */
-.shop .shelf .pr{display:grid;grid-template:"ph name name" auto "ph meta meta" auto "ph price buy" 1fr/96px minmax(0,1fr) auto;gap:0 14px;min-height:0;padding:12px;border-radius:20px;background:var(--v-surface);color:var(--v-ink)}
-.shop .shelf .info{display:contents}
-.shop .shelf .ph{grid-area:ph;align-self:start;width:96px;height:96px;min-height:0;padding:7px;border-radius:14px;background:var(--wash)}
-.shop .shelf .ph img{height:82px;max-height:none;border-radius:8px}
-.shop .shelf .pr h4{grid-area:name;margin-top:2px;font-size:16.5px;line-height:1.3;letter-spacing:-.01em;text-wrap:pretty}
-.shop .shelf .meta{grid-area:meta;margin:1px 0 0;font-size:15px}
-.shop .shelf .price{grid-area:price;align-self:end;margin:0;padding-top:10px;font-size:21px;line-height:44px;letter-spacing:-.02em}
-.shop .shelf .buy{grid-area:buy;align-self:end}
-.add,.buy .qty{flex:none;width:118px;min-height:44px;font-size:16px}
-.buy .qty{padding:3px;background:color-mix(in srgb,var(--v-ink) 7%,var(--v-surface))}
-.buy .qty button{width:40px;height:38px;background:var(--v-surface);font-size:20px}
-.buy .qty output{font-size:17px}
-.shop .shelf .pr:has(.sizes){grid-template:"ph name name" auto "ph meta meta" 1fr "sizes sizes sizes" auto "price price buy" auto/72px minmax(0,1fr) auto}
-.shop .shelf .pr:has(.sizes) .ph{width:72px;height:72px;padding:5px}
-.shop .shelf .pr:has(.sizes) .ph img{height:62px}
-.shop .shelf .pr:has(.sizes):has(.meta[hidden]) h4{grid-row:1/3;align-self:center;margin:0}
-.shop .shelf .pr:has(.sizes):not(:has(.meta[hidden])) h4{align-self:end;margin-top:12px}
-.shop .shelf .sizes{display:grid;grid-area:sizes;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:7px;margin:14px 0 2px}
-.shop .shelf .sizes:has(button:nth-child(-n+4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
-.shop .shelf .sizes:has(button:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
-.shop .shelf .sizes button{min-width:0;min-height:42px;padding:4px 6px;font-size:16px}
-.shop .shelf .sizes button[aria-pressed=false]{background:color-mix(in srgb,var(--v-ink) 7%,var(--v-surface))}
-.shop .shelf .sizes button[aria-pressed=true]{background:var(--v-night);color:var(--v-on-night)}
-.lost{margin:40px 14px 0;padding:26px 20px 20px;gap:18px}.lost strong{margin-bottom:8px;font-size:23px}.lost a{width:100%;min-height:52px;justify-content:center}
+.shop .shelf ul{display:grid;grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-columns:auto;gap:8px;margin:0;padding:0;overflow:visible}
+.shop .shelf .pr{display:flex;flex-direction:column;gap:0;min-height:0;padding:0;border-radius:10px;background:var(--v-surface);color:var(--v-on-surface);cursor:pointer}
+.shop .shelf .ph{order:-1;flex:none;width:100%;min-height:0;aspect-ratio:1;padding:14px;border-radius:10px 10px 0 0;background:color-mix(in srgb,var(--v-ink) 3%,#fff)}
+.shop .shelf .ph img{width:100%;height:100%;min-height:0;max-height:none;border-radius:0}
+.shop .shelf .info{display:flex;flex-direction:column;padding:10px 12px 13px}
+.shop .shelf .pr h4{font-size:14px;font-weight:400;line-height:1.35;letter-spacing:0;text-wrap:pretty}
+.shop .shelf :is(.price,.low){display:block;margin:3px 0 0;font-size:20px;font-weight:500;line-height:1.25;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.low small{font-size:13px;font-weight:400}
+.shop .shelf .meta,.opts{display:block;margin:2px 0 0;font-size:13px;line-height:1.35}
+.opts{color:var(--v-brand-text);font-weight:600}
+.shop .shelf .pr:has(.low) :is(.price,.meta),.shop .shelf .sizes,.meta[hidden]{display:none!important}
+/* the button stands on the corner of the photo; its target is 46px, wider than what shows */
+.shop .shelf .buy{position:absolute;z-index:1;right:8px;top:calc(min(50vw - 18px,100%) - 44px);margin:0}
+.shop .shelf .add{display:grid;place-items:center;position:relative;flex:none;width:36px;min-height:36px;height:36px;border-radius:50%;background:#fff;color:var(--v-brand-text);font-size:0;box-shadow:0 2px 8px rgb(8 30 70 / .22)}
+.shop .shelf .add::after{content:"";position:absolute;inset:-5px}
+.shop .shelf .add::before{content:"+";font-size:25px;font-weight:400;line-height:1}
+.shop .shelf .add[hidden]{display:none}
+.shop .shelf .qty{min-height:36px;height:36px;padding:0;background:var(--v-brand);color:var(--v-on-brand);box-shadow:0 2px 8px rgb(8 30 70 / .22)}
+.shop .shelf .qty[hidden]{display:none}
+.shop .shelf .qty button,.shop .shelf .qty button:hover{position:relative;width:38px;height:36px;background:none;font-size:20px}
+.shop .shelf .qty button::after{content:"";position:absolute;inset:-5px 0}
+.shop .shelf .qty output{min-width:18px;font-size:15px}
+/* with sizes: always the round button, which says how many are in the order */
+.shop .shelf .some:has(.low) .add{background:var(--v-brand);color:var(--v-on-brand)}
+.shop .shelf .some:has(.low) .add::before{content:attr(data-n);font-size:15px;font-weight:600}
+.in-order::after{box-shadow:none}
+/* the odd one at the end lies down and fills its row, so no column is left empty */
+.shop .shelf .pr:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;align-items:center}
+.shop .shelf .pr:last-child:nth-child(odd) .ph{width:128px;border-radius:10px 0 0 10px}
+.shop .shelf .pr:last-child:nth-child(odd) .info{flex:1;padding:12px 60px 12px 14px}
+.shop .shelf .pr:last-child:nth-child(odd) .buy{top:auto;bottom:10px;right:10px}
+.seeking .shelf ul{overflow:visible}
+/* the panel of one product */
+.pick{width:100vw;max-width:none;max-height:86dvh;margin:auto 0 0;border-radius:18px 18px 0 0;overflow:auto}
+.pick>.x{position:absolute;z-index:2;right:10px;top:10px;width:40px;height:40px}
+.pick .pr,.pick .pr:hover{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px 14px;min-height:0;padding:18px 16px calc(16px + env(safe-area-inset-bottom));border-radius:0;background:none;color:inherit;scale:none}
+.pick .pr::after{display:none}
+.pick .ph{grid-column:1;grid-row:1;width:104px;height:104px;min-height:0;padding:8px;border-radius:10px;background:color-mix(in srgb,var(--v-ink) 3%,#fff)}
+.pick .ph img{height:88px;border-radius:0}
+.pick .info{grid-column:2;grid-row:1;align-self:center;padding-right:34px}
+.pick h4{font-size:16px;font-weight:400;letter-spacing:0}
+.pick .price{margin-top:4px;font-size:24px;font-weight:600}
+.pick .meta{font-size:14px}
+.pick :is(.low,.opts){display:none}
+.pick .sizes{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.pick .sizes button{min-width:66px;min-height:44px;padding:4px 14px;border-radius:10px;background:none;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--v-on-surface) 30%,var(--v-surface));font-size:15px}
+.pick .sizes button[aria-pressed=true]{background:color-mix(in srgb,var(--v-brand) 10%,var(--v-surface));color:var(--v-on-surface);box-shadow:inset 0 0 0 2px var(--v-brand)}
+.pick .buy{grid-column:1/-1}
+.pick .add,.pick .qty{min-height:48px;font-size:16px}
+.pick .qty{background:color-mix(in srgb,var(--v-on-surface) 6%,var(--v-surface))}
+.pick .qty button{width:64px;height:42px;background:var(--v-surface)}
+.lost{margin:28px 14px 0;padding:18px 16px 16px;gap:14px;border-radius:14px}.lost strong{margin-bottom:4px;font-size:18px}.lost a{width:100%;min-height:46px;justify-content:center}
 .order{width:100vw;height:100dvh;margin:0;border-radius:0}
-.order form{padding:12px 12px 8px 18px}.lines,.foot,.empty{padding-inline:18px}
-.shop .order h2{font-size:26px}
-.x{width:46px;height:46px}
-.lines li{padding:14px 0;gap:8px 14px}
-.order .qty button{width:44px;height:44px;font-size:20px}
-.order .send{min-height:54px;font-size:17px}
-.bar{left:12px;right:12px;bottom:12px;gap:10px;min-height:56px;padding:6px 6px 6px 20px;font-size:16px;transform:none;animation:none}
+.order form{padding:8px 8px 4px 16px}.lines,.foot,.empty{padding-inline:16px}
+.shop .order h2{font-size:20px}
+.x{width:44px;height:44px;background:none}
+.lines li{grid-template-columns:64px minmax(0,1fr) auto;padding:12px 0;gap:6px 12px}
+.lines .pic{width:64px;height:64px;padding:6px;border-radius:10px}
+.lines .name{font-size:14.5px}.lines b{font-size:17px}
+.order .qty button{width:40px;height:38px;font-size:19px}
+.total{font-size:16px}.total strong{font-size:28px}
+.foot{gap:12px;padding-block:14px 18px}
+.order .send{min-height:50px;font-size:16px}
+.hint{font-size:14px}
+.bar{left:10px;right:10px;bottom:10px;gap:8px;min-height:50px;padding:5px 5px 5px 16px;border-radius:14px;font-size:15px;transform:none;animation:none}
 .bar strong{margin-right:auto}
-.bar span:last-child{min-height:44px;padding:0 18px}
-.work.v-a,.work.v-c{padding:44px 18px 32px;border-radius:26px}
-.work.v-b{gap:24px}
-.work-head p,.v-a .work-head p,.v-b .work-head p,.v-c .work-head p{font-size:17px;line-height:1.5}
-.v-a .jobs li>*,.v-c .jobs li>*{flex-wrap:wrap;gap:8px;padding:18px 0}
-.v-a .jobs .txt,.v-c .jobs .txt{flex:1 0 100%;gap:4px}
-.v-a .jobs strong,.v-c .jobs strong{font-size:21px}
-.jobs em{min-height:28px}
-.v-b .jobs{gap:10px}
-.v-b .jobs li>*{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:8px 14px;padding:16px}
-.v-b .jobs .ico{width:46px;height:46px;border-radius:14px}
-.v-b .jobs strong{font-size:18.5px}
-.v-b .jobs em{grid-column:2;padding-top:0;border:0;box-shadow:none;background:none}
-.why,.who,.done,.voices{padding-top:64px}
-.flow{padding-top:60px}
-.how .cred{font-size:17px}
-.cols{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:12px}
-.cols strong{font-size:21px}
-.bento{grid-template-columns:minmax(0,1fr);gap:10px}
-.bento .face{order:-1;height:108vw}
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.facts .num{grid-column:1/-1}
-.facts p{padding:16px}.facts strong{font-size:17px}
-.note{padding:24px 20px 20px}.note .cred{font-size:19px}
-.line{gap:10px;padding-left:28px}.line::before{left:8px}.line li{gap:14px;min-height:84px;padding:14px 16px;font-size:16.5px}.line li::after{left:-28px;width:18px;height:18px;top:calc(50% - 9px);box-shadow:inset 0 0 0 4px var(--v-bg),0 0 0 2px var(--v-brand)}
-.line li::before{min-width:38px;font-size:26px}
-.wall,.wall.n2,.wall.n4,.wall.n5{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wall figure,.wall.n2 figure,.wall.n4 figure{aspect-ratio:4/5}.wall.n5 figure,.wall.n5 figure:nth-child(-n+2){grid-column:auto;aspect-ratio:4/5}.wall figure:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:4/3}
-.voices ul{grid-template-columns:minmax(0,1fr);gap:10px}
-.reach.v-a,.reach.v-c{margin-top:64px;padding:44px 18px 26px;border-radius:26px}
-.reach.v-b{margin:64px 14px 0;padding:36px 18px 18px;border-radius:26px}
-.reach.v-a h2,.reach.v-b h2,.reach.v-c h2{font-size:clamp(32px,9.4vw,50px)}
-.reach .btn,.note .btn{width:100%;min-height:54px;padding-inline:12px;font-size:16.5px}
-.reach dl div{flex-wrap:wrap;gap:0 16px;min-height:54px}.reach dl a{display:inline-flex;align-items:center;min-height:46px}
-.end{gap:8px 22px;padding:28px 18px 32px}
-body:has(.bar:not([hidden])) .end{padding-bottom:92px}
+.bar span:last-child{min-height:40px;padding:0 16px;border-radius:10px}
+/* services, who, how, jobs: lists, not stacks of boxes */
+.work.v-a,.work.v-c{padding:32px 14px 18px;border-radius:18px}
+.work.v-b{gap:16px}
+.work-head p,.v-a .work-head p,.v-b .work-head p,.v-c .work-head p{font-size:15px;line-height:1.5}
+.v-b .jobs{gap:0;border-radius:14px;overflow:hidden;background:var(--v-surface)}
+.v-b .jobs li+li{box-shadow:0 -1px 0 color-mix(in srgb,var(--v-on-surface) 10%,var(--v-surface))}
+.jobs li>*,.v-a .jobs li>*,.v-b .jobs li>*,.v-c .jobs li>*{display:flex;flex-wrap:nowrap;align-items:center;gap:12px;min-height:64px;padding:11px 14px;border-radius:0;background:none}
+.v-a .jobs li>*,.v-c .jobs li>*,.v-a .jobs a:hover,.v-c .jobs a:hover{padding:11px 0}
+.v-a .jobs .txt,.v-b .jobs .txt,.v-c .jobs .txt{flex:1;gap:1px;font-size:14px;line-height:1.4}
+.v-a .jobs strong,.v-b .jobs strong,.v-c .jobs strong{font-size:15.5px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.v-b .jobs .ico{width:38px;height:38px;border-radius:10px}.v-b .jobs .ico svg{width:20px;height:20px}
+.jobs em,.v-b .jobs em{align-self:center;width:auto;min-height:0;padding:0;gap:0;font-size:13.5px;box-shadow:none}
+.why,.who,.done,.voices{padding-top:44px}
+.done h2{margin-bottom:14px}
+.flow{padding-top:40px}
+.how .cred{font-size:15px}
+.cols{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:8px}
+.cols strong{font-size:16.5px}
+.bento{grid-template-columns:minmax(0,1fr);gap:8px}
+.bento .face{order:-1;height:96vw}
+.face figcaption{font-size:14px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.facts .num{grid-column:1/-1}
+.facts p{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;padding:12px}.facts strong,.num strong{font-size:14px;letter-spacing:0}
+.facts .ico{width:30px;height:30px;border-radius:9px}.facts .ico svg{width:16px;height:16px}
+.num b{font-size:34px}
+.note{padding:18px 16px 16px;gap:16px}.note .cred{font-size:16px;letter-spacing:0}
+.line{gap:8px;padding-left:24px}.line::before{left:7px}.line li{gap:12px;min-height:60px;padding:10px 14px;font-size:15px}.line li::after{left:-24px;width:16px;height:16px;top:calc(50% - 8px);box-shadow:inset 0 0 0 4px var(--v-bg),0 0 0 2px var(--v-brand)}
+.line li::before{min-width:28px;font-size:19px}
+.wall,.wall.n2,.wall.n4,.wall.n5{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.wall figure,.wall.n2 figure,.wall.n4 figure{aspect-ratio:1}.wall.n5 figure,.wall.n5 figure:nth-child(-n+2){grid-column:auto;aspect-ratio:1}.wall figure:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:16/10}
+.voices ul{grid-template-columns:minmax(0,1fr);gap:8px}
+.reach.v-a,.reach.v-c{margin-top:44px;padding:32px 14px 16px;border-radius:18px;gap:20px}
+.reach.v-b{margin:44px 14px 0;padding:26px 14px 14px;border-radius:18px;gap:18px}
+.ask{gap:16px}
+.reach.v-a h2,.reach.v-b h2,.reach.v-c h2{font-size:clamp(26px,7.4vw,40px);line-height:1.1;max-width:none}
+.reach .btn,.reach.v-a .btn,.reach.v-b .btn,.reach.v-c .btn,.note .btn{width:100%;min-height:48px;padding:4px 12px;font-size:15.5px}
+.reach.v-b dl{gap:8px}
+.reach dl div,.reach.v-a dl div,.reach.v-b dl div,.reach.v-c dl div{flex-wrap:wrap;gap:0 16px;min-height:48px;padding-block:0}
+.reach.v-b dl div{padding-inline:14px;border-radius:10px}
+.end{gap:4px 18px;padding:20px 14px 24px}.credit{font-size:13px}
+body:has(.bar:not([hidden])) .end{padding-bottom:78px}
 }
+@media (min-width:701px){.pick{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 .m .top{animation:m-down .9s var(--ease) both}
 .m .hero h1{visibility:hidden;animation:m-show 0s 1.4s forwards}
@@ -576,7 +619,7 @@ body:has(.bar:not([hidden])) .end{padding-bottom:92px}
 .flying{position:fixed;z-index:60;margin:0;border-radius:18px;object-fit:contain;background:#fff;padding:8px;pointer-events:none;box-shadow:0 18px 40px -12px rgb(0 0 0 / .45)}
 .panel .job::before{content:"";position:absolute;z-index:1;inset:0;opacity:0;background:linear-gradient(100deg,rgb(255 140 40 / .5),rgb(255 176 74 / .12));transition:opacity .9s;pointer-events:none}
 .panel:has(.dial.heat) .job::before{opacity:1}
-@media (max-width:700px){.m .line::after{left:8px}}
+@media (max-width:700px){.m .line::after{left:7px}}
 @media (prefers-reduced-motion:reduce){.reveal,.reveal.in{opacity:1!important;transform:none!important;transition:none!important}}
 a.is-wa{display:inline-flex;align-items:center;justify-content:center;gap:10px}
 a.is-wa>svg:first-child,a.is-wa>span:first-child>svg:first-child{vertical-align:middle;box-sizing:border-box;width:clamp(24px,1.5em,44px);height:clamp(24px,1.5em,44px);padding:clamp(4px,.28em,8px);border-radius:50%;background:#25D366!important;color:#fff!important;flex:none}
@@ -647,7 +690,7 @@ img.brand-logo{width:40px;height:40px;object-fit:cover;border-radius:50%;flex:no
 
 <section class="shop v-a" id="catalogo" aria-labelledby="catalogo-t" data-noun="repuesto">
 <div class="shop-head"><h2 id="catalogo-t">Repuestos.</h2><p class="count" aria-live="polite">34 repuestos con precio. Elija, sume y mande el pedido por WhatsApp.</p></div>
-<div class="rail"><label class="seek"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16.2 16.2 20.5 20.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Buscar repuestos</span><input class="q" type="search" autocomplete="off" placeholder="Buscar"></label><nav class="cats" aria-label="Categorías"><a class="cat" href="#estante-1"><span class="pic"><img src="img/op-cat-73479dd601c248b6831880e4e4041716.jpg" alt="Capacitores" loading="lazy"></span><span>Capacitores</span></a>
+<div class="rail"><label class="seek"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16.2 16.2 20.5 20.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Buscar repuestos</span><input class="q" type="search" autocomplete="off" placeholder="Buscar repuesto"></label><nav class="cats" aria-label="Categorías"><a class="cat" href="#estante-1"><span class="pic"><img src="img/op-cat-73479dd601c248b6831880e4e4041716.jpg" alt="Capacitores" loading="lazy"></span><span>Capacitores</span></a>
 <a class="cat" href="#estante-2"><span class="pic"><img src="img/op-cat-9914bce2b4bc4f7a89b3aa566e12bd23.jpg" alt="Filtros" loading="lazy"></span><span>Filtros</span></a>
 <a class="cat" href="#estante-3"><span class="pic"><img src="img/op-cat-ea4205a00c904861a9d1d5d66bb490a0.jpg" alt="Termostatos y timers" loading="lazy"></span><span>Termostatos y timers</span></a>
 <a class="cat" href="#estante-4"><span class="pic"><img src="img/op-cat-a4929058b0704d3593bfa306755dd67c.jpg" alt="Aire acondicionado" loading="lazy"></span><span>Aire acondicionado</span></a>
@@ -657,27 +700,27 @@ img.brand-logo{width:40px;height:40px;object-fit:cover;border-radius:50%;flex:no
 <div class="shelves">
 <section class="shelf n1 w6" id="estante-1" aria-labelledby="estante-1-t"><div class="shelf-head"><h3 id="estante-1-t">Capacitores</h3></div>
 <ul><li class="pr" data-p="0">
-<div class="info"><h4>Capacitor para refrigeración</h4><p class="price">$ 140</p><p class="meta" hidden></p></div>
+<div class="info"><h4>Capacitor para refrigeración</h4><p class="price">$ 140</p><p class="meta" hidden></p><p class="low"><small>desde</small> $ 140</p><p class="opts">10 opciones</p></div>
 <div class="ph"><img src="img/op-cat-73479dd601c248b6831880e4e4041716.jpg" alt="Capacitor para refrigeración" loading="lazy"></div>
 <div class="sizes" role="group" aria-label="Opciones de Capacitor para refrigeración"><button type="button" data-o="0" aria-pressed="true">15 mf</button><button type="button" data-o="1" aria-pressed="false">20 mf</button><button type="button" data-o="2" aria-pressed="false">25 mf</button><button type="button" data-o="3" aria-pressed="false">30 mf</button><button type="button" data-o="4" aria-pressed="false">35 mf</button><button type="button" data-o="5" aria-pressed="false">40 mf</button><button type="button" data-o="6" aria-pressed="false">45 mf</button><button type="button" data-o="7" aria-pressed="false">50 mf</button><button type="button" data-o="8" aria-pressed="false">60 mf</button><button type="button" data-o="9" aria-pressed="false">70 mf</button></div>
 <div class="buy"><button type="button" class="add">Agregar</button><div class="qty" hidden><button type="button" data-q="-1" aria-label="Quitar uno">−</button><output>0</output><button type="button" data-q="1" aria-label="Agregar otro">+</button></div></div>
 </li></ul></section>
 <section class="shelf n1 w6" id="estante-2" aria-labelledby="estante-2-t"><div class="shelf-head"><h3 id="estante-2-t">Filtros</h3></div>
 <ul><li class="pr" data-p="1">
-<div class="info"><h4>Filtro de línea líquido a rosca</h4><p class="price">$ 800</p><p class="meta" hidden></p></div>
+<div class="info"><h4>Filtro de línea líquido a rosca</h4><p class="price">$ 800</p><p class="meta" hidden></p><p class="low">$ 800</p><p class="opts">4 opciones</p></div>
 <div class="ph"><img src="img/op-cat-9914bce2b4bc4f7a89b3aa566e12bd23.jpg" alt="Filtro de línea líquido a rosca" loading="lazy"></div>
 <div class="sizes" role="group" aria-label="Opciones de Filtro de línea líquido a rosca"><button type="button" data-o="0" aria-pressed="true">3/8 EK-163</button><button type="button" data-o="1" aria-pressed="false">1/2 EK-164</button><button type="button" data-o="2" aria-pressed="false">3/8 EK-083</button><button type="button" data-o="3" aria-pressed="false">1/2 EK-084</button></div>
 <div class="buy"><button type="button" class="add">Agregar</button><div class="qty" hidden><button type="button" data-q="-1" aria-label="Quitar uno">−</button><output>0</output><button type="button" data-q="1" aria-label="Agregar otro">+</button></div></div>
 </li></ul></section>
 <section class="shelf n2 w12" id="estante-3" aria-labelledby="estante-3-t"><div class="shelf-head"><h3 id="estante-3-t">Termostatos y timers</h3></div>
 <ul><li class="pr" data-p="2">
-<div class="info"><h4>Termostato digital 1 sonda</h4><p class="price">$ 2.200</p><p class="meta">Mide de -55 ºC a 99 ºC</p></div>
+<div class="info"><h4>Termostato digital 1 sonda</h4><p class="price">$ 2.200</p><p class="meta">Mide de -55 ºC a 99 ºC</p><p class="low"><small>desde</small> $ 1.200</p><p class="opts">2 opciones</p></div>
 <div class="ph"><img src="img/op-cat-ea4205a00c904861a9d1d5d66bb490a0.jpg" alt="Termostato digital 1 sonda" loading="lazy"></div>
 <div class="sizes" role="group" aria-label="Opciones de Termostato digital 1 sonda"><button type="button" data-o="0" aria-pressed="true">-55º/99º</button><button type="button" data-o="1" aria-pressed="false">-40º/99º</button></div>
 <div class="buy"><button type="button" class="add">Agregar</button><div class="qty" hidden><button type="button" data-q="-1" aria-label="Quitar uno">−</button><output>0</output><button type="button" data-q="1" aria-label="Agregar otro">+</button></div></div>
 </li>
 <li class="pr" data-p="3">
-<div class="info"><h4>Timer temporizador de descongelado</h4><p class="price">$ 550</p><p class="meta" hidden></p></div>
+<div class="info"><h4>Timer temporizador de descongelado</h4><p class="price">$ 550</p><p class="meta" hidden></p><p class="low">$ 550</p><p class="opts">3 opciones</p></div>
 <div class="ph"><img src="img/op-cat-6ece82ac9b154b6dbdf66b7ab08c6ff8.jpg" alt="Timer temporizador de descongelado" loading="lazy"></div>
 <div class="sizes" role="group" aria-label="Opciones de Timer temporizador de descongelado"><button type="button" data-o="0" aria-pressed="true">6 horas</button><button type="button" data-o="1" aria-pressed="false">8 horas</button><button type="button" data-o="2" aria-pressed="false">12 horas</button></div>
 <div class="buy"><button type="button" class="add">Agregar</button><div class="qty" hidden><button type="button" data-q="-1" aria-label="Quitar uno">−</button><output>0</output><button type="button" data-q="1" aria-label="Agregar otro">+</button></div></div>
@@ -709,7 +752,7 @@ img.brand-logo{width:40px;height:40px;object-fit:cover;border-radius:50%;flex:no
 </li></ul></section>
 <section class="shelf n5 w12" id="estante-5" aria-labelledby="estante-5-t"><div class="shelf-head"><h3 id="estante-5-t">Válvulas y soldadura</h3><div class="arrows"><button type="button" data-go="-1" aria-label="Anteriores"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-go="1" aria-label="Siguientes"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
 <ul><li class="pr" data-p="8">
-<div class="info"><h4>Válvula de acceso 1/4</h4><p class="price">$ 400</p><p class="meta" hidden></p></div>
+<div class="info"><h4>Válvula de acceso 1/4</h4><p class="price">$ 400</p><p class="meta" hidden></p><p class="low"><small>desde</small> $ 400</p><p class="opts">2 opciones</p></div>
 <div class="ph"><img src="img/op-cat-05430fa864d344cf894563c77bb9c30a.jpg" alt="Válvula de acceso 1/4" loading="lazy"></div>
 <div class="sizes" role="group" aria-label="Opciones de Válvula de acceso 1/4"><button type="button" data-o="0" aria-pressed="true">5 unidades</button><button type="button" data-o="1" aria-pressed="false">10 unidades</button></div>
 <div class="buy"><button type="button" class="add">Agregar</button><div class="qty" hidden><button type="button" data-q="-1" aria-label="Quitar uno">−</button><output>0</output><button type="button" data-q="1" aria-label="Agregar otro">+</button></div></div>
@@ -740,7 +783,7 @@ img.brand-logo{width:40px;height:40px;object-fit:cover;border-radius:50%;flex:no
 </li></ul></section>
 <section class="shelf n2 w6" id="estante-6" aria-labelledby="estante-6-t"><div class="shelf-head"><h3 id="estante-6-t">Herramientas</h3></div>
 <ul><li class="pr" data-p="13">
-<div class="info"><h4>Manguera gas R410 1/4&quot; a 5/16&quot;</h4><p class="price">$ 1.200</p><p class="meta">Por unidad, $ 480</p></div>
+<div class="info"><h4>Manguera gas R410 1/4&quot; a 5/16&quot;</h4><p class="price">$ 1.200</p><p class="meta">Por unidad, $ 480</p><p class="low"><small>desde</small> $ 1.200</p><p class="opts">2 opciones</p></div>
 <div class="ph"><img src="img/op-cat-99ade2ce3f404eec8a8fb658c2ddbcdc.jpg" alt="Manguera gas R410 1/4&quot; a 5/16&quot;" loading="lazy"></div>
 <div class="sizes" role="group" aria-label="Opciones de Manguera gas R410 1/4&quot; a 5/16&quot;"><button type="button" data-o="0" aria-pressed="true">90 cm</button><button type="button" data-o="1" aria-pressed="false">150 cm</button></div>
 <div class="buy"><button type="button" class="add">Agregar</button><div class="qty" hidden><button type="button" data-q="-1" aria-label="Quitar uno">−</button><output>0</output><button type="button" data-q="1" aria-label="Agregar otro">+</button></div></div>
@@ -766,6 +809,7 @@ img.brand-logo{width:40px;height:40px;object-fit:cover;border-radius:50%;flex:no
 </li></ul></section>
 </div>
 <div class="lost"><p><strong>¿No encuentra lo que busca?</strong> Mándenos una foto y le decimos si lo tenemos.</p><a href="https://wa.me/59894854033?text=Hola%2C%20estoy%20buscando%20un%20repuesto%20que%20no%20vi%20en%20la%20p%C3%A1gina."><span class="wa-mini" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></span>Consultar</a></div>
+<dialog class="pick" aria-label="Elegir"><button type="button" class="x" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="one"></div></dialog>
 <script type="application/json" class="data">[{"t":"Capacitor para refrigeración","o":[{"l":"15 mf","n":"Capacitor 15 mf para refrigeración","p":140,"i":"img/op-cat-73479dd601c248b6831880e4e4041716.jpg"},{"l":"20 mf","n":"Capacitor 20 mf para refrigeración","p":160,"i":"img/op-cat-73479dd601c248b6831880e4e4041716.jpg"},{"l":"25 mf","n":"Capacitor 25 mf para refrigeración","p":200,"i":"img/op-cat-73479dd601c248b6831880e4e4041716.jpg"},{"l":"30 mf","n":"Capacitor 30 mf para refrigeración","p":220,"i":"img/op-cat-73479dd601c248b6831880e4e4041716.jpg"},{"l":"35 mf","n":"Capacitor 35 mf para refrigeración","p":230,"i":"img/op-cat-73479dd601c248b6831880e4e4041716.jpg"},{"l":"40 mf","n":"Capacitor 40 mf para refrigeración","p":235,"i":"img/op-cat-73479dd601c248b6831880e4e4041716.jpg"},{"l":"45 mf","n":"Capacitor 45 mf para refrigeración","p":250,"i":"img/op-cat-73479dd601c248b6831880e4e4041716.jpg"},{"l":"50 mf","n":"Capacitor 50 mf para refrigeración","p":280,"i":"img/op-cat-73479dd601c248b6831880e4e4041716.jpg"},{"l":"60 mf","n":"Capacitor 60 mf para refrigeración","p":350,"i":"img/op-cat-73479dd601c248b6831880e4e4041716.jpg"},{"l":"70 mf","n":"Capacitor 70 mf para refrigeración","p":450,"i":"img/op-cat-73479dd601c248b6831880e4e4041716.jpg"}]},{"t":"Filtro de línea líquido a rosca","o":[{"l":"3/8 EK-163","n":"Filtro de línea líquido a rosca 3/8 EK-163","p":800,"i":"img/op-cat-9914bce2b4bc4f7a89b3aa566e12bd23.jpg"},{"l":"1/2 EK-164","n":"Filtro de línea líquido a rosca 1/2 EK-164","p":800,"i":"img/op-cat-9914bce2b4bc4f7a89b3aa566e12bd23.jpg"},{"l":"3/8 EK-083","n":"Filtro de línea líquido a rosca 3/8 EK-083","p":800,"i":"img/op-cat-9914bce2b4bc4f7a89b3aa566e12bd23.jpg"},{"l":"1/2 EK-084","n":"Filtro de línea líquido a rosca 1/2 EK-084","p":800,"i":"img/op-cat-9914bce2b4bc4f7a89b3aa566e12bd23.jpg"}]},{"t":"Termostato digital 1 sonda","o":[{"l":"-55º/99º","n":"Termostato digital 1 sonda -55º/99º","p":2200,"d":"Mide de -55 ºC a 99 ºC","i":"img/op-cat-ea4205a00c904861a9d1d5d66bb490a0.jpg"},{"l":"-40º/99º","n":"Termostato digital 1 sonda -40º/99º","p":1200,"d":"Mide de -40 ºC a 99 ºC","i":"img/op-cat-fd743f46589e454cb046980a6511ea3e.jpg"}]},{"t":"Timer temporizador de descongelado","o":[{"l":"6 horas","n":"Timer temporizador de descongelado 6 horas","p":550,"i":"img/op-cat-6ece82ac9b154b6dbdf66b7ab08c6ff8.jpg"},{"l":"8 horas","n":"Timer temporizador de descongelado 8 horas","p":550,"i":"img/op-cat-2dd097f9788e429e97960a5f046ecfbc.jpg"},{"l":"12 horas","n":"Timer temporizador de descongelado 12 horas","p":550,"i":"img/op-cat-84dceec768d24a469d5d643d55e02659.jpg"}]},{"t":"Control universal AC","o":[{"l":"","n":"Control universal AC","p":500,"i":"img/op-cat-a4929058b0704d3593bfa306755dd67c.jpg"}]},{"t":"Sensor a/acond. 10 K cobre (103)","o":[{"l":"","n":"Sensor a/acond. 10 K cobre (103)","p":280,"i":"img/op-cat-e786c0473912487a8847f12355cd8cc4.jpg"}]},{"t":"Sensor a/acond. 10 K","o":[{"l":"","n":"Sensor a/acond. 10 K","p":220,"i":"img/op-cat-96f7e8b37733444c8100d3c8a172d5fe.jpg"}]},{"t":"Aislamiento 1/4, 3/8 o 1/2","o":[{"l":"","n":"Aislamiento 1/4, 3/8 o 1/2","p":120,"d":"Precio por unidad","i":"img/op-cat-0076266c4e1f4df88393d4bc51a0d4c0.jpg"}]},{"t":"Válvula de acceso 1/4","o":[{"l":"5 unidades","n":"Válvula de acceso 1/4 x 5 unidades","p":400,"i":"img/op-cat-05430fa864d344cf894563c77bb9c30a.jpg"},{"l":"10 unidades","n":"Válvula de acceso 1/4 x 10 unidades","p":780,"i":"img/op-cat-69de18b9e9ee4f91b0b09f05ef5d5b80.jpg"}]},{"t":"Válvula de carga rápida (pinche aguja)","o":[{"l":"","n":"Válvula de carga rápida (pinche aguja)","p":240,"i":"img/op-cat-50a0ba861d6a4da7b71561e27fa1ea14.jpg"}]},{"t":"Varilla para soldadura hierro y cobre","o":[{"l":"","n":"Varilla para soldadura hierro y cobre","p":120,"d":"Precio por unidad","i":"img/op-cat-7113f63f0a7e4d68baefc0cfe01f9979.jpg"}]},{"t":"Soldadura aluminio sin fundente","o":[{"l":"","n":"Soldadura aluminio sin fundente","p":40,"d":"Precio por unidad","i":"img/op-cat-d7d89a2320f64a17ae219f61cea45c92.jpg"}]},{"t":"Garrafa Mapp gas 453,60 g","o":[{"l":"","n":"Garrafa Mapp gas 453,60 g","p":850,"i":"img/op-cat-79ce9db214f74812a80924175b24d98c.jpg"}]},{"t":"Manguera gas R410 1/4\" a 5/16\"","o":[{"l":"90 cm","n":"Manguera gas R410 1/4\" a 5/16\" x 90 cm","p":1200,"d":"Por unidad, $ 480","i":"img/op-cat-99ade2ce3f404eec8a8fb658c2ddbcdc.jpg"},{"l":"150 cm","n":"Manguera gas R410 1/4\" a 5/16\" x 150 cm","p":1500,"d":"Por unidad, $ 550","i":"img/op-cat-99ade2ce3f404eec8a8fb658c2ddbcdc.jpg"}]},{"t":"Pinza sella tubos 1/8 a 3/8, 3-10","o":[{"l":"","n":"Pinza sella tubos 1/8 a 3/8, 3-10","p":600,"i":"img/op-cat-944532ded3b14c769679fd368682342a.jpg"}]},{"t":"Junta de calefón 4 agujeros","o":[{"l":"","n":"Junta de calefón 4 agujeros","p":150,"i":"img/op-cat-d66bc12135da4065ba89a228f059dc42.jpg"}]},{"t":"Goma junta para resistencia calefón termotanque","o":[{"l":"","n":"Goma junta para resistencia calefón termotanque","p":180,"i":"img/op-cat-7d81f2e4479c49eabd3346c8ad7f2c9c.jpg"}]}]</script>
 <div hidden><img src="img/op-cat-fd743f46589e454cb046980a6511ea3e.jpg" alt="Termostato digital 1 sonda -40º/99º" loading="lazy"><img src="img/op-cat-2dd097f9788e429e97960a5f046ecfbc.jpg" alt="Timer temporizador de descongelado 8 horas" loading="lazy"><img src="img/op-cat-84dceec768d24a469d5d643d55e02659.jpg" alt="Timer temporizador de descongelado 12 horas" loading="lazy"><img src="img/op-cat-69de18b9e9ee4f91b0b09f05ef5d5b80.jpg" alt="Válvula de acceso 1/4 x 10 unidades" loading="lazy"></div>
 <dialog class="order" id="pedido" aria-labelledby="pedido-t"><form method="dialog"><h2 id="pedido-t">Su pedido</h2><button class="x" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>
@@ -831,17 +875,25 @@ var hit=function(w,list){return list.every(function(q){return w.some(function(t)
 /* a product's own name first; its category only when no name matches */
 var search=function(q){var by=ways.filter(function(w){return hit(w.w,q)});return by.length?by:ways.filter(function(w){return hit(w.w.concat(w.g),q)})};
 
-/* a card: its size changes the price, the photo and how many of it are in the order */
-function paint(i){var c=cards[i],o=data[i].o[state[i]],m=$(".meta",c),img=$(".ph img",c),l=order.filter(function(x){return x.name===o.n})[0];
+/* a card: its size changes the price, the photo and how many of it are in the order. On a phone the card only shows the
+   product: one with sizes, or a tap on any, opens it in a panel, which is a copy of the card that works the same */
+var one=$(".one"),pick=$(".pick"),at=-1,phone=matchMedia("(max-width:700px)");
+function dress(c,i){var o=data[i].o[state[i]],m=$(".meta",c),img=$(".ph img",c),l=order.filter(function(x){return x.name===o.n})[0],n=0,brief=c===cards[i]&&data[i].o.length>1&&phone.matches;
+data[i].o.forEach(function(p){order.forEach(function(x){if(x.name===p.n)n+=x.qty})});
 $(".price",c).textContent=money(o.p);m.textContent=o.d||"";m.hidden=!o.d;if(img&&o.i&&img.getAttribute("src")!==o.i)img.src=o.i;
 $$("[data-o]",c).forEach(function(b,j){b.setAttribute("aria-pressed",j===state[i]?"true":"false")});
-$(".add",c).hidden=!!l;$(".qty",c).hidden=!l;$("output",c).textContent=l?l.qty:0;c.classList.toggle("in-order",!!l)}
+$(".add",c).hidden=!!l&&!brief;$(".qty",c).hidden=!l||brief;$("output",c).textContent=l?l.qty:0;c.classList.toggle("in-order",!!l);c.classList.toggle("some",n>0);$(".add",c).dataset.n=n}
+function paint(i){dress(cards[i],i);if(at===i)dress(one.firstChild,i)}
 function change(o,n){var l=order.filter(function(x){return x.name===o.n})[0];if(l)l.qty+=n;else if(n>0)order.push({name:o.n,qty:n,price:o.p===undefined?null:o.p,img:o.i});order=order.filter(function(x){return x.qty>0});draw();cards.forEach(function(c,i){paint(i)})}
-cards.forEach(function(c,i){var pick=function(){return data[i].o[state[i]]};
+function wire(c,i){var now=function(){return data[i].o[state[i]]},many=data[i].o.length>1;
 $$("[data-o]",c).forEach(function(b){b.addEventListener("click",function(){state[i]=Number(b.dataset.o);paint(i)})});
-$(".add",c).addEventListener("click",function(){change(pick(),1);$("[data-q='1']",c).focus({preventScroll:true})});
-$$("[data-q]",c).forEach(function(b){b.addEventListener("click",function(){change(pick(),Number(b.dataset.q));if(!$(".add",c).hidden)$(".add",c).focus({preventScroll:true})})})});
-function visit(i,j){if(words.length)seek("");if(j!==undefined){state[i]=j;paint(i)}cards[i].scrollIntoView({block:"center",inline:"center"});cards[i].classList.remove("found");void cards[i].offsetWidth;cards[i].classList.add("found")}
+$(".add",c).addEventListener("click",function(){if(c===cards[i]&&many&&phone.matches)return look(i);change(now(),1);$("[data-q='1']",c).focus({preventScroll:true})});
+$$("[data-q]",c).forEach(function(b){b.addEventListener("click",function(){change(now(),Number(b.dataset.q));if(!$(".add",c).hidden)$(".add",c).focus({preventScroll:true})})})}
+function look(i){var c=el("div","pr"),from=cards[i];c.innerHTML=from.innerHTML;one.textContent="";one.appendChild(c);at=i;wire(c,i);dress(c,i);pick.showModal()}
+cards.forEach(function(c,i){wire(c,i);c.addEventListener("click",function(e){if(phone.matches&&!e.target.closest(".buy,.sizes"))look(i)})});
+phone.addEventListener("change",function(){pick.close();cards.forEach(function(c,i){paint(i)})});
+pick.addEventListener("close",function(){at=-1});pick.addEventListener("click",function(e){if(e.target===pick||e.target.closest(".x"))pick.close()});
+function visit(i,j){if(words.length)seek("");if(j!==undefined){state[i]=j;paint(i)}cards[i].scrollIntoView({block:"center",inline:"center"});if(phone.matches&&data[i].o.length>1)return look(i);cards[i].classList.remove("found");void cards[i].offsetWidth;cards[i].classList.add("found")}
 $$("[data-open]",d).forEach(function(b){b.addEventListener("click",function(){visit(Number(b.dataset.open),0)})});
 
 /* search: both boxes filter the shelves; the one on the cover also suggests */
@@ -948,7 +1000,7 @@ $$(".pr").forEach(function(c){var p=c.querySelector(".price"),was=p.textContent;
 
 /* an added product flies to the order */
 var go=d.querySelector(".go");
-$$(".add").forEach(function(b){b.addEventListener("click",function(){var img=b.closest(".pr").querySelector(".ph img");if(!img||!go)return;
+$$(".add").forEach(function(b){b.addEventListener("click",function(){var img=b.closest(".pr").querySelector(".ph img");if(!img||!go||d.querySelector("dialog[open]"))return;
 var a=img.getBoundingClientRect(),z=go.getBoundingClientRect(),c=img.cloneNode();c.removeAttribute("loading");c.alt="";c.className="flying";c.style.cssText="left:"+a.left+"px;top:"+a.top+"px;width:"+a.width+"px;height:"+a.height+"px";d.body.appendChild(c);
 var x=z.left+z.width/2-a.left-a.width/2,y=z.top+z.height/2-a.top-a.height/2;
 c.animate([{transform:"none",opacity:1},{transform:"translate("+x*.45+"px,"+(y*.6-50)+"px) scale(.62)",opacity:1,offset:.55},{transform:"translate("+x+"px,"+y+"px) scale(.12)",opacity:.5}],{duration:850,easing:"cubic-bezier(.5,0,.2,1)"}).onfinish=function(){c.remove();go.classList.remove("bump");void go.offsetWidth;go.classList.add("bump")}})});

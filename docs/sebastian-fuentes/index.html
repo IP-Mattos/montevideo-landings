@@ -212,8 +212,8 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .n1 .pr h4,.w12.n2 .pr h4{font-size:clamp(23px,2vw,31px)}
 .n1 .price,.w12.n2 .price{font-size:clamp(30px,2.6vw,42px);letter-spacing:-.03em}
 .seeking .shelves{gap:28px 16px}.seeking .shelf{grid-column:span 12}
-.seeking .shelf ul{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));overflow:visible}.seeking .arrows{display:none}
-.shop.seeking .shelf .pr{display:flex}.shop.seeking .shelf .ph img{height:190px}.shop.seeking .shelf .sizes{align-self:auto;margin-top:0}
+@media (min-width:701px){.seeking .shelf ul{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));overflow:visible}.seeking .arrows{display:none}
+.shop.seeking .shelf .pr{display:flex}.shop.seeking .shelf .ph img{height:190px}.shop.seeking .shelf .sizes{align-self:auto;margin-top:0}}
 .lost{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;margin:clamp(44px,4.5vw,72px) var(--edge) 0;padding:30px 34px;border-radius:30px;background:var(--v-night);color:var(--v-on-night)}
 .lost strong{display:block;margin-bottom:4px;font-size:clamp(23px,2vw,31px);line-height:1.15;letter-spacing:-.02em}
 .lost a{display:inline-flex;align-items:center;gap:8px;min-height:54px;padding:8px 26px;border-radius:99px;background:var(--v-surface);color:var(--v-on-surface);font-weight:600;text-decoration:none}
@@ -411,55 +411,125 @@ body:has(.bar:not([hidden])) .end{padding-bottom:104px}
 .who .face,.who.v-b .face,.who.v-c .face{order:0;height:min(120vw,560px)}
 .shot-on .ask{grid-row:auto}.shot-on dl{grid-column:auto}
 }
+/* phones: laid out for the hand, not a desktop made small. The header scrolls away and one bar stays in the shop; products
+   go down in a list, photo beside the name, with nothing to swipe sideways; 22px margins, targets of 52px or more */
 @media (max-width:700px){
-:root{--r:20px;--wide:8px}
-html{scroll-padding-top:90px}
-.top{top:8px;min-height:62px;margin-top:8px;padding:8px 8px 8px 12px;gap:10px}
-.logo{font-size:17px}
-.top img.brand-logo{width:40px;height:40px;border-radius:11px}
+:root{--r:26px;--wide:0px;--gut:22px}
+html{scroll-padding-top:20px}
+body{font-size:18px}
+h2,.v-a h2,.v-c h2,.v-b h2,.flow h3{font-size:clamp(38px,10.2vw,50px);line-height:1.08}
+.top{position:relative;top:auto;min-height:0;margin:0;padding:18px 22px;gap:12px;border-radius:0;background:var(--v-bg);color:var(--v-ink);box-shadow:none}
+.logo{font-size:20px}
+.top img.brand-logo{width:50px;height:50px;border-radius:15px}
 .tel{flex:none}.tel span{display:none}
-.go{min-height:46px;padding:8px 18px;font-size:16px}
-.hero{padding-top:8px}
-.say{padding:36px 20px 196px}
-.sub,.v-b .sub{font-size:17px}
-.panel .btn{align-self:stretch;justify-content:flex-start;padding-right:16px;font-size:17px}
-.shop-head{font-size:34px}
-.rail{top:70px;gap:8px;padding:8px 8px}
-.seek{flex:0 0 54px;padding:0 17px;transition:flex .4s var(--ease)}
-.seek:focus-within,.seek:has(input:not(:placeholder-shown)){flex:1 0 200px}
-.seek:focus-within~.cats{flex:0 1 0}
-.shelves{gap:40px 10px;padding-top:16px}
-.shelf{scroll-margin-top:160px}
-.shelf ul{gap:10px}
-.n2 ul,.n3 ul,.n4 ul,.n5 ul,.n6 ul{grid-auto-columns:74vw;margin:-8px calc(var(--edge) * -1);padding:8px var(--edge);overflow-x:auto;scroll-padding:0 var(--edge);scroll-snap-type:x mandatory;scrollbar-width:none}
-.n2 .pr,.n3 .pr,.n4 .pr,.n5 .pr,.n6 .pr{scroll-snap-align:start}
+.tel svg{width:22px;height:22px;padding:15px;background:var(--v-surface)}
+.top:has(.tel) .go{width:52px;height:52px;min-height:0;padding:0;justify-content:center}
+.top.sells .go svg{display:block}.top.sells .go span{display:none}
+.top.sells .go b{position:absolute;top:-6px;right:-6px;background:var(--v-night);color:var(--v-on-night)}
+.hero{padding:0}
+.say,.panel:not(:has(.dial)) .say{padding:52px 22px 56px;gap:26px;border-radius:32px 32px 0 0}
+.panel:has(.dial) .say{padding-bottom:224px}
+.hero h1,.hero.v-b h1{font-size:clamp(44px,12.2vw,60px)}
+.sub,.v-b .sub{font-size:19px;line-height:1.6}
+.claims,.v-b .claims{gap:16px 26px;font-size:18px}
+.panel .btn{align-self:stretch;min-height:66px;padding:8px 18px 8px 12px;font-size:18px}
+.job{border-radius:0 0 32px 32px}
+.quick{margin:-84px 16px 0;padding:28px 24px 16px}
+.find label{margin-bottom:18px;font-size:25px}
+.box input{height:60px;font-size:18px}
+.box button{width:52px;height:52px}
+.quick li button{min-height:64px;font-size:17px}
+.quick li small{font-size:16px}
+.v-b .panel{padding:0}
+.v-b .say,.v-b .panel:not(:has(.dial)) .say{padding:36px 22px 48px}
+.v-b .job{margin:0 16px;border-radius:32px}
+.v-b .quick{margin:-84px 32px 0}
+.float{margin:0 34px -32px}
+.shop{padding:96px 0 88px}
+.shop .shop-head h2{font-size:clamp(46px,12.4vw,60px)}
+.count{margin-top:14px;font-size:20px}
+.shop-head{margin-bottom:26px}
+.rail{top:0;gap:10px;padding:12px 22px}
+.modes button{min-height:52px}
+.seek{flex:0 0 58px;gap:0;height:58px;padding:0 19px;box-shadow:0 0 0 1px var(--hair);transition:flex .4s var(--ease)}
+.seek:focus-within,.seek:has(input:not(:placeholder-shown)){flex:1 0 220px;gap:12px}
+.seek:focus-within~.cats,.seek:has(input:not(:placeholder-shown))~.cats{flex:0 0 0;margin:0 0 0 -10px}
+.cats{gap:8px;margin-right:-22px}
+.cat{min-height:58px;padding:6px 22px 6px 8px;font-size:17px}
+.cat .pic{width:46px;height:46px}
+.shelves{gap:60px 0;padding-top:34px}
+.shelf,.seeking .shelf{grid-column:span 12;scroll-margin-top:92px}
+.shelf h3,.shop.v-a .shelf h3{font-size:29px}
+.shop .shelf ul{display:flex;flex-direction:column;gap:16px;margin:0;padding:0;overflow:visible}
 .arrows{display:none}
-.w12.n2 .pr,.pr{min-height:400px}
-.w12.n1 .pr,.w12.n2 .pr,.w6.n1 .pr{display:flex;padding:24px 20px 20px}
-.w12.n1 .ph img,.w12.n2 .ph img,.w6.n1 .ph img{height:190px}
-.w12.n1 .sizes,.w12.n2 .sizes,.w6.n1 .sizes{align-self:auto;margin-top:0}
-.n1 .sizes button{flex:1 0 auto;min-width:21%}
-.seeking .shelf ul{margin:0;padding:0}
-.lost{padding:26px 22px}.lost a{width:100%;justify-content:center}
-.order{width:calc(100vw - 16px);height:calc(100dvh - 16px);margin:8px}
-.order form{padding-left:22px}.lines,.foot,.empty{padding-inline:22px}
-.bar{left:8px;right:8px;bottom:8px;gap:12px;padding-left:22px;transform:none;animation:none}
+.shop .shelf .pr{display:grid;grid-template-columns:clamp(122px,33vw,160px) minmax(0,1fr);grid-template-rows:none;gap:20px 20px;min-height:0;padding:18px;border-radius:28px;background:var(--v-surface);color:var(--v-ink)}
+.shop .shelf .ph{grid-column:1;grid-row:1;align-self:stretch;min-height:clamp(122px,33vw,160px);padding:12px;border-radius:20px;background:var(--wash)}
+.shop .shelf .ph img{height:clamp(98px,27vw,136px);max-height:none;border-radius:10px}
+.shop .shelf .info{grid-column:2;grid-row:1;align-self:center}
+.shop .shelf .pr h4{font-size:20px;line-height:1.3}
+.shop .shelf .price{margin-top:8px;font-size:29px}
+.meta{margin-top:4px;font-size:17px}
+.shop .shelf .sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));grid-column:1/-1;gap:10px;margin:0}
+.shop .shelf .sizes:has(button:nth-child(-n+4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.shop .shelf .sizes:has(button:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+.shop .shelf .sizes button{min-width:0;min-height:54px;padding:6px 8px;font-size:18px}
+.shop .shelf .sizes button[aria-pressed=false]{background:color-mix(in srgb,var(--v-ink) 7%,var(--v-surface))}
+.shop .shelf .sizes button[aria-pressed=true]{background:var(--v-night);color:var(--v-on-night)}
+.shop .shelf .buy{grid-column:1/-1;grid-row:auto}
+.add,.buy .qty{min-height:60px;font-size:18px}
+.buy .qty{background:color-mix(in srgb,var(--v-ink) 7%,var(--v-surface))}
+.buy .qty button{width:84px;height:52px;background:var(--v-surface);font-size:26px}
+.buy .qty output{font-size:22px}
+/* one size only: the button sits beside the photo, under the price */
+.shop .shelf .pr:not(:has(.sizes)) .ph{grid-row:1/3}
+.shop .shelf .pr:not(:has(.sizes)) .info{align-self:end}
+.shop .shelf .pr:not(:has(.sizes)) .buy{grid-column:2;align-self:start}
+.shop .shelf .pr:not(:has(.sizes)){row-gap:16px}
+.shop .shelf .pr:not(:has(.sizes)) .add,.shop .shelf .pr:not(:has(.sizes)) .qty{min-height:54px}
+.shop .shelf .pr:not(:has(.sizes)) .qty button{width:56px;height:46px}
+.lost{margin:60px 16px 0;padding:36px 26px 28px;gap:26px}.lost strong{margin-bottom:12px;font-size:30px}.lost a{width:100%;min-height:62px;justify-content:center}
+.order{width:100vw;height:100dvh;margin:0;border-radius:0}
+.order form{padding:20px 18px 14px 22px}.lines,.foot,.empty{padding-inline:22px}
+.shop .order h2{font-size:36px}
+.x{width:56px;height:56px}
+.lines li{padding:22px 0;gap:14px 18px}
+.order .qty button{width:54px;height:54px;font-size:24px}
+.order .send{min-height:66px;font-size:19px}
+.bar{left:16px;right:16px;bottom:16px;gap:14px;min-height:70px;padding:8px 10px 8px 26px;font-size:18px;transform:none;animation:none}
 .bar strong{margin-right:auto}
-.work.v-a,.work.v-c{padding:44px 20px}
-.v-a .jobs li>*,.v-c .jobs li>*{padding:20px 0}
-.v-b .jobs li>*{padding:22px}
-.cols{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:12px}
-.bento{grid-template-columns:minmax(0,1fr)}
-.bento .face{order:-1;height:120vw}
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.facts .num{grid-column:1/-1}
-.facts strong{font-size:19px}
-.line{padding-left:30px}.line::before{left:7px}.line li{gap:16px;padding:20px;font-size:17px}.line li::after{left:-30px;width:16px;height:16px;top:calc(50% - 8px);box-shadow:inset 0 0 0 4px var(--v-bg),0 0 0 2px var(--v-brand)}
-.line li::before{min-width:48px;font-size:34px}
-.wall,.wall.n2,.wall.n4,.wall.n5{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.wall figure,.wall.n2 figure,.wall.n4 figure{aspect-ratio:4/5}.wall.n5 figure,.wall.n5 figure:nth-child(-n+2){grid-column:auto;aspect-ratio:4/5}.wall figure:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:4/3}
-.voices ul{grid-template-columns:minmax(0,1fr)}
-.reach.v-a,.reach.v-c{padding:44px 20px 24px}
-.reach.v-b{margin-inline:8px;padding:40px 20px 20px}
-.reach .btn{width:100%;padding-inline:12px}
+.bar span:last-child{min-height:54px;padding:0 24px}
+.work.v-a,.work.v-c{padding:64px 22px 56px;border-radius:32px}
+.work.v-b{gap:40px}
+.work-head p,.v-a .work-head p,.v-b .work-head p,.v-c .work-head p{font-size:19px;line-height:1.55}
+.v-a .jobs li>*,.v-c .jobs li>*{flex-wrap:wrap;gap:16px;padding:28px 0}
+.v-a .jobs .txt,.v-c .jobs .txt{flex:1 0 100%;gap:8px}
+.v-a .jobs strong,.v-c .jobs strong{font-size:29px}
+.jobs em{min-height:32px}
+.v-b .jobs{gap:16px}
+.v-b .jobs li>*{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:22px 18px;padding:26px 24px 22px}
+.v-b .jobs .ico{width:60px;height:60px;border-radius:18px}
+.v-b .jobs em{grid-column:1/-1;padding-top:20px}
+.why,.who,.done,.voices{padding-top:96px}
+.flow{padding-top:88px}
+.how .cred{font-size:20px}
+.cols{grid-template-columns:minmax(0,1fr);gap:26px;padding-top:20px}
+.cols strong{font-size:28px}
+.bento{grid-template-columns:minmax(0,1fr);gap:16px}
+.bento .face{order:-1;height:122vw}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:16px}.facts .num{grid-column:1/-1}
+.facts p{padding:24px 22px}.facts strong{font-size:20px}
+.note{padding:34px 26px 28px}.note .cred{font-size:24px}
+.line{gap:16px;padding-left:34px}.line::before{left:8px}.line li{gap:18px;min-height:118px;padding:24px 22px;font-size:19px}.line li::after{left:-34px;width:18px;height:18px;top:calc(50% - 9px);box-shadow:inset 0 0 0 4px var(--v-bg),0 0 0 2px var(--v-brand)}
+.line li::before{min-width:50px;font-size:36px}
+.wall,.wall.n2,.wall.n4,.wall.n5{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.wall figure,.wall.n2 figure,.wall.n4 figure{aspect-ratio:4/5}.wall.n5 figure,.wall.n5 figure:nth-child(-n+2){grid-column:auto;aspect-ratio:4/5}.wall figure:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:4/3}
+.voices ul{grid-template-columns:minmax(0,1fr);gap:16px}
+.reach.v-a,.reach.v-c{margin-top:96px;padding:64px 22px 40px;border-radius:32px}
+.reach.v-b{margin:96px 16px 0;padding:56px 24px 24px;border-radius:32px}
+.reach.v-a h2,.reach.v-b h2,.reach.v-c h2{font-size:clamp(44px,12.2vw,60px)}
+.reach .btn,.note .btn{width:100%;min-height:66px;padding-inline:14px;font-size:18px}
+.reach dl div{flex-wrap:wrap;gap:2px 20px;min-height:72px}.reach dl a{display:inline-flex;align-items:center;min-height:52px}
+.end{gap:14px 28px;padding:40px 22px 48px}
+body:has(.bar:not([hidden])) .end{padding-bottom:128px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 .m .top{animation:m-down .9s var(--ease) both}
@@ -503,7 +573,7 @@ html{scroll-padding-top:90px}
 .flying{position:fixed;z-index:60;margin:0;border-radius:18px;object-fit:contain;background:#fff;padding:8px;pointer-events:none;box-shadow:0 18px 40px -12px rgb(0 0 0 / .45)}
 .panel .job::before{content:"";position:absolute;z-index:1;inset:0;opacity:0;background:linear-gradient(100deg,rgb(255 140 40 / .5),rgb(255 176 74 / .12));transition:opacity .9s;pointer-events:none}
 .panel:has(.dial.heat) .job::before{opacity:1}
-@media (max-width:700px){.m .line::after{left:7px}}
+@media (max-width:700px){.m .line::after{left:8px}}
 @media (prefers-reduced-motion:reduce){.reveal,.reveal.in{opacity:1!important;transform:none!important;transition:none!important}}
 a.is-wa{display:inline-flex;align-items:center;justify-content:center;gap:10px}
 a.is-wa>svg:first-child,a.is-wa>span:first-child>svg:first-child{vertical-align:middle;box-sizing:border-box;width:clamp(24px,1.5em,44px);height:clamp(24px,1.5em,44px);padding:clamp(4px,.28em,8px);border-radius:50%;background:#25D366!important;color:#fff!important;flex:none}
@@ -776,7 +846,7 @@ shelves.forEach(function(s){s.hidden=!$$(".pr",s).some(function(c){return !c.hid
 count.textContent=words.length?(n?n+(n===1?" resultado para \u201c":" resultados para \u201c")+text.trim()+"\u201d.":"No encontramos \u201c"+text.trim()+"\u201d."):lead;
 fields.forEach(function(f){if(f!==d.activeElement&&!(f.id==="buscar"&&words.length))f.value=text})}
 /* results are few and the page gets short: whoever searches from below is taken to them */
-fields.forEach(function(f){if(f.id!=="buscar")f.addEventListener("input",function(){seek(f.value);var up=$(".shelves").getBoundingClientRect().top;if(words.length&&up<150)scrollTo({top:scrollY+up-170,behavior:"instant"})})});
+fields.forEach(function(f){if(f.id!=="buscar")f.addEventListener("input",function(){seek(f.value);var up=$(".shelves").getBoundingClientRect().top;var r=$(".rail"),room=r.offsetHeight+parseFloat(getComputedStyle(r).top)+16;if(words.length&&up<room)scrollTo({top:scrollY+up-room,behavior:"instant"})})});
 var input=d.querySelector("#buscar");
 if(input&&box){var form=input.form,close=function(){box.hidden=true};
 input.addEventListener("input",function(){var q=splitWords(input.value);box.textContent="";if(!q.length)return close();

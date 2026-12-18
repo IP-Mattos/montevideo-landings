@@ -411,125 +411,128 @@ body:has(.bar:not([hidden])) .end{padding-bottom:104px}
 .who .face,.who.v-b .face,.who.v-c .face{order:0;height:min(120vw,560px)}
 .shot-on .ask{grid-row:auto}.shot-on dl{grid-column:auto}
 }
-/* phones: laid out for the hand, not a desktop made small. The header scrolls away and one bar stays in the shop; products
-   go down in a list, photo beside the name, with nothing to swipe sideways; 22px margins, targets of 52px or more */
+/* phones: measured on the owner's own, 385px wide with 640px in view. The header scrolls away and one slim bar stays in the
+   shop; products go down in a list, about four to a screen, with the price and its button on one line */
 @media (max-width:700px){
-:root{--r:26px;--wide:0px;--gut:22px}
-html{scroll-padding-top:20px}
-body{font-size:18px}
-h2,.v-a h2,.v-c h2,.v-b h2,.flow h3{font-size:clamp(38px,10.2vw,50px);line-height:1.08}
-.top{position:relative;top:auto;min-height:0;margin:0;padding:18px 22px;gap:12px;border-radius:0;background:var(--v-bg);color:var(--v-ink);box-shadow:none}
-.logo{font-size:20px}
-.top img.brand-logo{width:50px;height:50px;border-radius:15px}
+:root{--r:22px;--wide:0px;--gut:18px}
+html{scroll-padding-top:16px}
+body{font-size:16.5px}
+h2,.v-a h2,.v-c h2,.v-b h2,.flow h3{font-size:clamp(28px,8vw,42px);line-height:1.12}
+.top{position:relative;top:auto;min-height:0;margin:0;padding:12px 18px;gap:8px;border-radius:0;background:var(--v-bg);color:var(--v-ink);box-shadow:none}
+.logo{font-size:17px}
+.top img.brand-logo{width:40px;height:40px;border-radius:12px}
 .tel{flex:none}.tel span{display:none}
-.tel svg{width:22px;height:22px;padding:15px;background:var(--v-surface)}
-.top:has(.tel) .go{width:52px;height:52px;min-height:0;padding:0;justify-content:center}
+.tel svg{width:20px;height:20px;padding:12px;background:var(--v-surface)}
+.top:has(.tel) .go{width:44px;height:44px;min-height:0;padding:0;justify-content:center}
 .top.sells .go svg{display:block}.top.sells .go span{display:none}
 .top.sells .go b{position:absolute;top:-6px;right:-6px;background:var(--v-night);color:var(--v-on-night)}
 .hero{padding:0}
-.say,.panel:not(:has(.dial)) .say{padding:52px 22px 56px;gap:26px;border-radius:32px 32px 0 0}
-.panel:has(.dial) .say{padding-bottom:224px}
-.hero h1,.hero.v-b h1{font-size:clamp(44px,12.2vw,60px)}
-.sub,.v-b .sub{font-size:19px;line-height:1.6}
-.claims,.v-b .claims{gap:16px 26px;font-size:18px}
-.panel .btn{align-self:stretch;min-height:66px;padding:8px 18px 8px 12px;font-size:18px}
-.job{border-radius:0 0 32px 32px}
-.quick{margin:-84px 16px 0;padding:28px 24px 16px}
-.find label{margin-bottom:18px;font-size:25px}
-.box input{height:60px;font-size:18px}
-.box button{width:52px;height:52px}
-.quick li button{min-height:64px;font-size:17px}
-.quick li small{font-size:16px}
+.say,.panel:not(:has(.dial)) .say{padding:34px 18px 40px;gap:18px;border-radius:26px 26px 0 0}
+.panel:has(.dial) .say{padding-bottom:196px}
+.hero h1,.hero.v-b h1{font-size:clamp(34px,10.2vw,52px)}
+.sub,.v-b .sub{font-size:17px;line-height:1.55}
+.claims,.v-b .claims{gap:10px 20px;font-size:16px}
+.panel .btn{align-self:stretch;min-height:54px;padding:6px 14px 6px 10px;font-size:16.5px}
+.job{border-radius:0 0 26px 26px}
+.quick{margin:-72px 14px 0;padding:20px 18px 10px}
+.find label{margin-bottom:12px;font-size:20px}
+.box input{height:50px;font-size:16.5px}
+.box button{width:42px;height:42px}
+.quick li button{min-height:52px;font-size:16px}
+.quick li small{font-size:15px}
 .v-b .panel{padding:0}
-.v-b .say,.v-b .panel:not(:has(.dial)) .say{padding:36px 22px 48px}
-.v-b .job{margin:0 16px;border-radius:32px}
-.v-b .quick{margin:-84px 32px 0}
-.float{margin:0 34px -32px}
-.shop{padding:96px 0 88px}
-.shop .shop-head h2{font-size:clamp(46px,12.4vw,60px)}
-.count{margin-top:14px;font-size:20px}
-.shop-head{margin-bottom:26px}
-.rail{top:0;gap:10px;padding:12px 22px}
-.modes button{min-height:52px}
-.seek{flex:0 0 58px;gap:0;height:58px;padding:0 19px;box-shadow:0 0 0 1px var(--hair);transition:flex .4s var(--ease)}
-.seek:focus-within,.seek:has(input:not(:placeholder-shown)){flex:1 0 220px;gap:12px}
-.seek:focus-within~.cats,.seek:has(input:not(:placeholder-shown))~.cats{flex:0 0 0;margin:0 0 0 -10px}
-.cats{gap:8px;margin-right:-22px}
-.cat{min-height:58px;padding:6px 22px 6px 8px;font-size:17px}
-.cat .pic{width:46px;height:46px}
-.shelves{gap:60px 0;padding-top:34px}
-.shelf,.seeking .shelf{grid-column:span 12;scroll-margin-top:92px}
-.shelf h3,.shop.v-a .shelf h3{font-size:29px}
-.shop .shelf ul{display:flex;flex-direction:column;gap:16px;margin:0;padding:0;overflow:visible}
+.v-b .say,.v-b .panel:not(:has(.dial)) .say{padding:18px 18px 34px}
+.v-b .job{margin:0 14px;border-radius:26px}
+.v-b .quick{margin:-72px 26px 0}
+.float{margin:0 28px -26px}
+.modes button{min-height:46px}
+.shop{padding:64px 0 60px}
+.shop .shop-head h2{font-size:clamp(32px,9.2vw,48px)}
+.count{margin-top:8px;font-size:17px}
+.shop-head{margin-bottom:14px}
+.rail{top:0;gap:8px;padding:8px 18px}
+.seek{flex:0 0 46px;gap:0;height:46px;padding:0 13px;box-shadow:0 0 0 1px var(--hair);transition:flex .4s var(--ease)}
+.seek input{padding:0}
+.seek:not(:focus-within):has(input:placeholder-shown) input{flex:0 0 0;width:0}
+.seek:focus-within,.seek:has(input:not(:placeholder-shown)){flex:1 0 220px;gap:10px;padding:0 16px}
+.seek:focus-within~.cats,.seek:has(input:not(:placeholder-shown))~.cats{flex:0 0 0;margin:0 0 0 -8px}
+.cats{gap:4px;margin-right:-18px}
+.cat{min-height:46px;gap:8px;padding:5px 16px 5px 6px;font-size:15.5px}
+.cat .pic{width:36px;height:36px;padding:4px}
+.shelves{gap:36px 0;padding-top:18px}
+.shelf,.seeking .shelf{grid-column:span 12;scroll-margin-top:74px}
+.shelf-head{min-height:0;margin-bottom:12px}
+.shelf h3,.shop.v-a .shelf h3{font-size:22px}
+.shop .shelf ul{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;overflow:visible}
 .arrows{display:none}
-.shop .shelf .pr{display:grid;grid-template-columns:clamp(122px,33vw,160px) minmax(0,1fr);grid-template-rows:none;gap:20px 20px;min-height:0;padding:18px;border-radius:28px;background:var(--v-surface);color:var(--v-ink)}
-.shop .shelf .ph{grid-column:1;grid-row:1;align-self:stretch;min-height:clamp(122px,33vw,160px);padding:12px;border-radius:20px;background:var(--wash)}
-.shop .shelf .ph img{height:clamp(98px,27vw,136px);max-height:none;border-radius:10px}
-.shop .shelf .info{grid-column:2;grid-row:1;align-self:center}
-.shop .shelf .pr h4{font-size:20px;line-height:1.3}
-.shop .shelf .price{margin-top:8px;font-size:29px}
-.meta{margin-top:4px;font-size:17px}
-.shop .shelf .sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));grid-column:1/-1;gap:10px;margin:0}
+/* a product: photo, name, then price and button on one line; sizes, when there are any, sit between them */
+.shop .shelf .pr{display:grid;grid-template:"ph name name" auto "ph meta meta" auto "ph price buy" 1fr/96px minmax(0,1fr) auto;gap:0 14px;min-height:0;padding:12px;border-radius:20px;background:var(--v-surface);color:var(--v-ink)}
+.shop .shelf .info{display:contents}
+.shop .shelf .ph{grid-area:ph;align-self:start;width:96px;height:96px;min-height:0;padding:7px;border-radius:14px;background:var(--wash)}
+.shop .shelf .ph img{height:82px;max-height:none;border-radius:8px}
+.shop .shelf .pr h4{grid-area:name;margin-top:2px;font-size:16.5px;line-height:1.3;letter-spacing:-.01em;text-wrap:pretty}
+.shop .shelf .meta{grid-area:meta;margin:1px 0 0;font-size:15px}
+.shop .shelf .price{grid-area:price;align-self:end;margin:0;padding-top:10px;font-size:21px;line-height:44px;letter-spacing:-.02em}
+.shop .shelf .buy{grid-area:buy;align-self:end}
+.add,.buy .qty{flex:none;width:118px;min-height:44px;font-size:16px}
+.buy .qty{padding:3px;background:color-mix(in srgb,var(--v-ink) 7%,var(--v-surface))}
+.buy .qty button{width:40px;height:38px;background:var(--v-surface);font-size:20px}
+.buy .qty output{font-size:17px}
+.shop .shelf .pr:has(.sizes){grid-template:"ph name name" auto "ph meta meta" 1fr "sizes sizes sizes" auto "price price buy" auto/72px minmax(0,1fr) auto}
+.shop .shelf .pr:has(.sizes) .ph{width:72px;height:72px;padding:5px}
+.shop .shelf .pr:has(.sizes) .ph img{height:62px}
+.shop .shelf .pr:has(.sizes):has(.meta[hidden]) h4{grid-row:1/3;align-self:center;margin:0}
+.shop .shelf .pr:has(.sizes):not(:has(.meta[hidden])) h4{align-self:end;margin-top:12px}
+.shop .shelf .sizes{display:grid;grid-area:sizes;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:7px;margin:14px 0 2px}
 .shop .shelf .sizes:has(button:nth-child(-n+4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
 .shop .shelf .sizes:has(button:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
-.shop .shelf .sizes button{min-width:0;min-height:54px;padding:6px 8px;font-size:18px}
+.shop .shelf .sizes button{min-width:0;min-height:42px;padding:4px 6px;font-size:16px}
 .shop .shelf .sizes button[aria-pressed=false]{background:color-mix(in srgb,var(--v-ink) 7%,var(--v-surface))}
 .shop .shelf .sizes button[aria-pressed=true]{background:var(--v-night);color:var(--v-on-night)}
-.shop .shelf .buy{grid-column:1/-1;grid-row:auto}
-.add,.buy .qty{min-height:60px;font-size:18px}
-.buy .qty{background:color-mix(in srgb,var(--v-ink) 7%,var(--v-surface))}
-.buy .qty button{width:84px;height:52px;background:var(--v-surface);font-size:26px}
-.buy .qty output{font-size:22px}
-/* one size only: the button sits beside the photo, under the price */
-.shop .shelf .pr:not(:has(.sizes)) .ph{grid-row:1/3}
-.shop .shelf .pr:not(:has(.sizes)) .info{align-self:end}
-.shop .shelf .pr:not(:has(.sizes)) .buy{grid-column:2;align-self:start}
-.shop .shelf .pr:not(:has(.sizes)){row-gap:16px}
-.shop .shelf .pr:not(:has(.sizes)) .add,.shop .shelf .pr:not(:has(.sizes)) .qty{min-height:54px}
-.shop .shelf .pr:not(:has(.sizes)) .qty button{width:56px;height:46px}
-.lost{margin:60px 16px 0;padding:36px 26px 28px;gap:26px}.lost strong{margin-bottom:12px;font-size:30px}.lost a{width:100%;min-height:62px;justify-content:center}
+.lost{margin:40px 14px 0;padding:26px 20px 20px;gap:18px}.lost strong{margin-bottom:8px;font-size:23px}.lost a{width:100%;min-height:52px;justify-content:center}
 .order{width:100vw;height:100dvh;margin:0;border-radius:0}
-.order form{padding:20px 18px 14px 22px}.lines,.foot,.empty{padding-inline:22px}
-.shop .order h2{font-size:36px}
-.x{width:56px;height:56px}
-.lines li{padding:22px 0;gap:14px 18px}
-.order .qty button{width:54px;height:54px;font-size:24px}
-.order .send{min-height:66px;font-size:19px}
-.bar{left:16px;right:16px;bottom:16px;gap:14px;min-height:70px;padding:8px 10px 8px 26px;font-size:18px;transform:none;animation:none}
+.order form{padding:12px 12px 8px 18px}.lines,.foot,.empty{padding-inline:18px}
+.shop .order h2{font-size:26px}
+.x{width:46px;height:46px}
+.lines li{padding:14px 0;gap:8px 14px}
+.order .qty button{width:44px;height:44px;font-size:20px}
+.order .send{min-height:54px;font-size:17px}
+.bar{left:12px;right:12px;bottom:12px;gap:10px;min-height:56px;padding:6px 6px 6px 20px;font-size:16px;transform:none;animation:none}
 .bar strong{margin-right:auto}
-.bar span:last-child{min-height:54px;padding:0 24px}
-.work.v-a,.work.v-c{padding:64px 22px 56px;border-radius:32px}
-.work.v-b{gap:40px}
-.work-head p,.v-a .work-head p,.v-b .work-head p,.v-c .work-head p{font-size:19px;line-height:1.55}
-.v-a .jobs li>*,.v-c .jobs li>*{flex-wrap:wrap;gap:16px;padding:28px 0}
-.v-a .jobs .txt,.v-c .jobs .txt{flex:1 0 100%;gap:8px}
-.v-a .jobs strong,.v-c .jobs strong{font-size:29px}
-.jobs em{min-height:32px}
-.v-b .jobs{gap:16px}
-.v-b .jobs li>*{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:22px 18px;padding:26px 24px 22px}
-.v-b .jobs .ico{width:60px;height:60px;border-radius:18px}
-.v-b .jobs em{grid-column:1/-1;padding-top:20px}
-.why,.who,.done,.voices{padding-top:96px}
-.flow{padding-top:88px}
-.how .cred{font-size:20px}
-.cols{grid-template-columns:minmax(0,1fr);gap:26px;padding-top:20px}
-.cols strong{font-size:28px}
-.bento{grid-template-columns:minmax(0,1fr);gap:16px}
-.bento .face{order:-1;height:122vw}
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:16px}.facts .num{grid-column:1/-1}
-.facts p{padding:24px 22px}.facts strong{font-size:20px}
-.note{padding:34px 26px 28px}.note .cred{font-size:24px}
-.line{gap:16px;padding-left:34px}.line::before{left:8px}.line li{gap:18px;min-height:118px;padding:24px 22px;font-size:19px}.line li::after{left:-34px;width:18px;height:18px;top:calc(50% - 9px);box-shadow:inset 0 0 0 4px var(--v-bg),0 0 0 2px var(--v-brand)}
-.line li::before{min-width:50px;font-size:36px}
-.wall,.wall.n2,.wall.n4,.wall.n5{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.wall figure,.wall.n2 figure,.wall.n4 figure{aspect-ratio:4/5}.wall.n5 figure,.wall.n5 figure:nth-child(-n+2){grid-column:auto;aspect-ratio:4/5}.wall figure:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:4/3}
-.voices ul{grid-template-columns:minmax(0,1fr);gap:16px}
-.reach.v-a,.reach.v-c{margin-top:96px;padding:64px 22px 40px;border-radius:32px}
-.reach.v-b{margin:96px 16px 0;padding:56px 24px 24px;border-radius:32px}
-.reach.v-a h2,.reach.v-b h2,.reach.v-c h2{font-size:clamp(44px,12.2vw,60px)}
-.reach .btn,.note .btn{width:100%;min-height:66px;padding-inline:14px;font-size:18px}
-.reach dl div{flex-wrap:wrap;gap:2px 20px;min-height:72px}.reach dl a{display:inline-flex;align-items:center;min-height:52px}
-.end{gap:14px 28px;padding:40px 22px 48px}
-body:has(.bar:not([hidden])) .end{padding-bottom:128px}
+.bar span:last-child{min-height:44px;padding:0 18px}
+.work.v-a,.work.v-c{padding:44px 18px 32px;border-radius:26px}
+.work.v-b{gap:24px}
+.work-head p,.v-a .work-head p,.v-b .work-head p,.v-c .work-head p{font-size:17px;line-height:1.5}
+.v-a .jobs li>*,.v-c .jobs li>*{flex-wrap:wrap;gap:8px;padding:18px 0}
+.v-a .jobs .txt,.v-c .jobs .txt{flex:1 0 100%;gap:4px}
+.v-a .jobs strong,.v-c .jobs strong{font-size:21px}
+.jobs em{min-height:28px}
+.v-b .jobs{gap:10px}
+.v-b .jobs li>*{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:8px 14px;padding:16px}
+.v-b .jobs .ico{width:46px;height:46px;border-radius:14px}
+.v-b .jobs strong{font-size:18.5px}
+.v-b .jobs em{grid-column:2;padding-top:0;border:0;box-shadow:none;background:none}
+.why,.who,.done,.voices{padding-top:64px}
+.flow{padding-top:60px}
+.how .cred{font-size:17px}
+.cols{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:12px}
+.cols strong{font-size:21px}
+.bento{grid-template-columns:minmax(0,1fr);gap:10px}
+.bento .face{order:-1;height:108vw}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.facts .num{grid-column:1/-1}
+.facts p{padding:16px}.facts strong{font-size:17px}
+.note{padding:24px 20px 20px}.note .cred{font-size:19px}
+.line{gap:10px;padding-left:28px}.line::before{left:8px}.line li{gap:14px;min-height:84px;padding:14px 16px;font-size:16.5px}.line li::after{left:-28px;width:18px;height:18px;top:calc(50% - 9px);box-shadow:inset 0 0 0 4px var(--v-bg),0 0 0 2px var(--v-brand)}
+.line li::before{min-width:38px;font-size:26px}
+.wall,.wall.n2,.wall.n4,.wall.n5{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wall figure,.wall.n2 figure,.wall.n4 figure{aspect-ratio:4/5}.wall.n5 figure,.wall.n5 figure:nth-child(-n+2){grid-column:auto;aspect-ratio:4/5}.wall figure:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:4/3}
+.voices ul{grid-template-columns:minmax(0,1fr);gap:10px}
+.reach.v-a,.reach.v-c{margin-top:64px;padding:44px 18px 26px;border-radius:26px}
+.reach.v-b{margin:64px 14px 0;padding:36px 18px 18px;border-radius:26px}
+.reach.v-a h2,.reach.v-b h2,.reach.v-c h2{font-size:clamp(32px,9.4vw,50px)}
+.reach .btn,.note .btn{width:100%;min-height:54px;padding-inline:12px;font-size:16.5px}
+.reach dl div{flex-wrap:wrap;gap:0 16px;min-height:54px}.reach dl a{display:inline-flex;align-items:center;min-height:46px}
+.end{gap:8px 22px;padding:28px 18px 32px}
+body:has(.bar:not([hidden])) .end{padding-bottom:92px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 .m .top{animation:m-down .9s var(--ease) both}
